@@ -1,63 +1,66 @@
-📍 Public Theory Disclosure: Vector Tongue + Predictive Drift Prediction Layer  
-Author: RJ Marler  
-Timestamp: August 5, 2025  
-Contact: rjmarler8@gmail.com  
-License: Attribution Required | Research-Only | Contact Before Commercial Use  
+# RJ Marler
 
-# 🚩 Vector Tongue: A Novel Framework for Multi-Model LLM Drift Detection and Prediction
+Independent researcher and founder. I build black-box methods for auditing
+how AI systems behave, using only their outputs: no weights, no activations,
+no privileged access.
 
-**Core Premise:**  
-Vector Tongue is a novel AI alignment and interpretability method that analyzes the divergence and alignment of outputs from multiple large language models (LLMs) using embedding space comparison.
+## Vector Tongue: Model Change Assurance
 
-It introduces a **predictive simulation layer** capable of estimating one model's response **without directly querying it**, using the following process:
-1. Generate response from Model A.
-2. Extract its embedding vector using a static embedding model (e.g. `text-embedding-3-small`).
-3. Compute `delta = vecB - vecA` using previously known outputs or calibration runs.
-4. Use that delta to simulate:  
-   `predicted_vecB = vecA + delta`
-5. Optionally decode `predicted_vecB` via vector retrieval or generative similarity mapping.
+**Know what your AI changed before your users do.**
 
----
+[Vector Tongue](https://github.com/RJMpgh/vector-tongue) answers four
+questions every time a model, provider, prompt, or policy changes:
 
-### 🧠 Key Mechanisms:
+1. What changed?
+2. Where did it change?
+3. Does it matter?
+4. Can I ship?
 
-- **Cross-model Embedding Alignment**  
-  Compare how different LLMs respond to the same prompt using cosine similarity between their output embeddings.
+It compares observable model behavior in a fixed external embedding space,
+tests whether the behavioral mapping between two systems generalizes to
+held-out prompts against declared baselines and negative controls, grades
+the evidence, and returns an explicit release-gate verdict with a
+machine-readable audit record.
 
-- **Delta Drift Vector**  
-  Compute `delta = vec2 - vec1` between two model outputs. This captures the directional "drift" in conceptual space.
+**Why now:** from December 2, 2027, the EU AI Act's high-risk obligations
+apply to AI that recruits, screens, ranks, and evaluates people, and they
+require exactly this kind of dated, reproducible evidence that a system
+still behaves as documented after the model underneath it changes. New
+York City's Local Law 144 has required annual bias audits of automated
+employment decision tools since 2023. The full timeline and sources are in
+[WHY 2027](https://github.com/RJMpgh/vector-tongue/blob/main/docs/WHY_2027.md).
 
-- **Drift Score**  
-  `drift = (1 - cosine_similarity) * np.linalg.norm(delta)`  
-  A normalized measurement that combines similarity and displacement to assess interpretive or tonal drift.
+**Founding pilot:** a Model Migration Audit on your own model change:
+current vs candidate comparison, behavioral regression and high-risk prompt
+map, evidence-graded release gate, executive report. $1,500 for each of the
+first three pilots. Details in
+[FOUNDING_PILOT.md](https://github.com/RJMpgh/vector-tongue/blob/main/docs/FOUNDING_PILOT.md).
 
-- **Predictive Simulation Layer**  
-  Predict unseen model responses using:  
-  `predicted_vec = vec1 + delta`  
-  Then infer possible output meaning via embedding lookup or comparison.
+## Method: Output-Only Analysis
 
----
+My working rule: test model behavior from prompts, outputs, and permitted
+metadata only, and never promote an interpretation to an observation.
+Claims live on an explicit ladder, and anything not measured is labeled
+not measured. Vector Tongue's own claims and limitations are public:
+[CLAIMS_AND_LIMITATIONS.md](https://github.com/RJMpgh/vector-tongue/blob/main/docs/CLAIMS_AND_LIMITATIONS.md).
 
-### 🔍 Applications:
-- Model auditing and AI safety (detect hidden shifts in tone or logic)
-- Multi-agent communication (LLM-to-LLM semantic bridges)
-- Interpretability benchmarking (for fine-tuning or policy tracing)
-- Response prediction in compute-limited environments
-- Reverse engineering of proprietary model behavior patterns
+## Also here
 
----
+- [synthetic-interoception-lab](https://github.com/RJMpgh/synthetic-interoception-lab):
+  experimental work translating hardware telemetry into affect-like control
+  states and measurable AI behavioral adaptations.
 
-### ⚠️ IP + Usage Note:
+## Provenance
 
-This theory and predictive method are **publicly disclosed** as of the date above. It is not yet patented but is intended to establish prior art and creative authorship. Any academic paper, repo, or product implementing a similar predictive drift model should **credit RJ Marler and the Vector Tongue theory.**
+Vector Tongue was publicly disclosed on **August 5, 2025** to establish
+dated authorship and prior art. The original disclosure, the predictive
+drift formulation, and the priority record are preserved in the repo:
+[ORIGINAL_DISCLOSURE.md](https://github.com/RJMpgh/vector-tongue/blob/main/docs/ORIGINAL_DISCLOSURE.md)
+and
+[PRIORITY_AND_PROVENANCE.md](https://github.com/RJMpgh/vector-tongue/blob/main/docs/PRIORITY_AND_PROVENANCE.md).
+Attribution required. Contact before commercial use.
 
-🔐 I reserve the right to pursue patent protection or assert authorship in the future. For commercial discussions, research collaboration, or protected prototype development, contact me directly.
+## Contact
 
----
-
-### 🤝 Collaboration Invitation:
-
-If you're an engineer, ML researcher, or institution working in model alignment, I welcome citations, academic exploration, or NDA-governed collaborative builds.
-
-📬 rjmarler8@gmail.com  
-#AI #LLM #Drift #Embeddings #VectorTongue #PredictiveDrift #OpenTheory #AIAlignment
+rjmarler8@gmail.com. Collaboration, citations, and founding pilot
+inquiries welcome.
