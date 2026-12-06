@@ -36,6 +36,10 @@ map, evidence-graded release gate, executive report. $1,500 for each of the
 first three pilots. Details in
 [FOUNDING_PILOT.md](https://github.com/RJMpgh/vector-tongue/blob/main/docs/FOUNDING_PILOT.md).
 
+The full product definition — audit, monitoring, registry, and
+research modules with their current status — is in
+[PRODUCT.md](https://github.com/RJMpgh/vector-tongue/blob/main/docs/PRODUCT.md).
+
 ## Method: Output-Only Analysis
 
 My working rule: test model behavior from prompts, outputs, and permitted
@@ -43,6 +47,25 @@ metadata only, and never promote an interpretation to an observation.
 Claims live on an explicit ladder, and anything not measured is labeled
 not measured. Vector Tongue's own claims and limitations are public:
 [CLAIMS_AND_LIMITATIONS.md](https://github.com/RJMpgh/vector-tongue/blob/main/docs/CLAIMS_AND_LIMITATIONS.md).
+
+## Capabilities and traits
+
+- **Discipline:** 15+ years of healthcare billing audit and quality
+  assurance — line-by-line comparison of what a system did against what
+  its rules said it should do — applied to AI systems.
+- **Method:** Output-Only Analysis. AI behavior is tested from prompts,
+  outputs, and permitted metadata only: no weights, no activations, no
+  privileged access.
+- **Standard:** every claim is evidence-graded and falsifiable;
+  baselines and negative controls are declared in advance; anything
+  not measured is labeled not measured.
+- **Work:** Vector Tongue (Model Change Assurance for model migrations
+  and release decisions), the Marlerian Anchor Registry, Model
+  Esperanto Layer (MEL), and the personalization-trajectory
+  preregistration.
+- **Provenance:** Vector Tongue publicly disclosed August 5, 2025.
+- **Status:** founding Model Migration Audit pilots open — $1,500 for
+  each of the first three. Contact rjmarler8@gmail.com.
 
 ## Also here
 
